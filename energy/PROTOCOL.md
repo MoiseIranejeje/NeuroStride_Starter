@@ -1,6 +1,6 @@
 # Does the spiking walking network save energy?
 
-**Rules written before the runs they judge.** Any deviation is added at the bottom.
+**Status: run on 2027-01-01. See [RESULTS.md](RESULTS.md).** These rules were written before the runs they judge. Any deviation is added at the bottom.
 
 ## The idea in plain words
 
@@ -51,4 +51,4 @@ One trial network of each kind (training seed 90, starts 7601 to 7603) was used 
 
 ## Deviations
 
-None so far.
+None.
