@@ -1,0 +1,4 @@
+version,start,asked_mps,seconds,forward_m,sideways_m,lowest_body_m,stop
+V1,none recorded,0.5,3.632,0.94182,-0.29598,0.17941,fell below 0.18 m torso threshold
+V2,3101,0.45,5.174,1.20652,-0.31854,0.17981,crossed 0.18m torso height threshold
+V3,3101,0.45,8.0,2.31267,-0.10298,0.23715,completed requested duration
