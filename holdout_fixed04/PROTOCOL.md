@@ -77,3 +77,7 @@ None.
 Cause found: the original study ran on Windows. Compared with the saved Windows replays, the Linux walk starts from the identical pose, differs by a tiny rounding amount from the first steps, and stays within a millionth for about 2 s. Each footstep then magnifies the gap to centimetres by 8 s. Repeating the run on Linux, or using one thread, gives exactly the same Linux result. So the weights and versions are right, and the remaining difference is the computer.
 
 Next step: repeat the unchanged gate on Windows with the original environment. The tolerances stay as they are.
+
+**Gate attempt 2, 2027-01-01: FAILED, so the new seeds were not run.** Windows 10 PC (Intel Core i3-1115G4), Python 3.11.9, same four package versions, same two weight files. Four of six walks matched, and the same two seed 7601 walks missed ([rows](evidence/gate_attempt2_windows_episodes.csv)). This PC is probably not the one that made the original results: the original manifest shows a different Windows account.
+
+So matching Windows was not enough, and "the operating system" in attempt 1 was too narrow a cause. Two different computers with the right weights, code and versions both pass all six walks but miss the 2 cm limit on seed 7601. Checked on Linux for all six walks, the robot stays within 0.000001 (metres or radians) of the saved original for the first 2 s and only later drifts away.
