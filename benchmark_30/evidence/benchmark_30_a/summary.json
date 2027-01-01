@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "baseline",
+    "speed_mps": 0.45,
+    "n": 10,
+    "pass_10_count": 10,
+    "pass_15_count": 10,
+    "mean_visual_top_height_m": 0.35841,
+    "mean_abs_top_error_m": 0.04159,
+    "mean_pitch_rms_deg": 6.8529,
+    "mean_roll_rms_deg": 1.63496,
+    "mean_peak_yaw_deg": 7.09178,
+    "worst_peak_yaw_deg": 7.7229,
+    "mean_abs_final_y_m": 0.11088,
+    "mean_peak_cross_track_m": 0.12238,
+    "mean_lateral_per_forward": 0.04785,
+    "mean_torque_clip_fraction": 0.0,
+    "mean_forward_m": 2.31715
+  },
+  {
+    "mode": "fixed04",
+    "speed_mps": 0.45,
+    "n": 10,
+    "pass_10_count": 10,
+    "pass_15_count": 10,
+    "mean_visual_top_height_m": 0.36605,
+    "mean_abs_top_error_m": 0.03395,
+    "mean_pitch_rms_deg": 6.86198,
+    "mean_roll_rms_deg": 1.70225,
+    "mean_peak_yaw_deg": 7.13755,
+    "worst_peak_yaw_deg": 8.2014,
+    "mean_abs_final_y_m": 0.10711,
+    "mean_peak_cross_track_m": 0.12066,
+    "mean_lateral_per_forward": 0.04275,
+    "mean_torque_clip_fraction": 0.0,
+    "mean_forward_m": 2.50485
+  }
+]

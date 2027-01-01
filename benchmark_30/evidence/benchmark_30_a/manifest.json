@@ -1,0 +1,16 @@
+{
+  "gait": {
+    "path": "results/go2_snn_v6/go2_snn_v6_best.pt",
+    "sha256": "6469d8960db7aa6a6d6442f6b6ccc19974e466c7ff319edfd22e4b8579c81442"
+  },
+  "yaw": {
+    "path": "results/go2_yaw5_fasttrack/yaw5_spiking_controller.pt",
+    "sha256": "5c6a97b8d2a15f6cf71ffec612938ba430462b602ae09b5a213fdc9baee51530"
+  },
+  "standing_static_reference": {
+    "root_z_m": 0.3158,
+    "mesh_top_m": 0.4038
+  },
+  "neural_height_checkpoint": null,
+  "scope": "flat MuJoCo knee extension threshold diagnostic, frozen V6 gait and yaw SNN, 0/.04/.08/.12rad fixed stance offsets with original PD; not learned posture control"
+}

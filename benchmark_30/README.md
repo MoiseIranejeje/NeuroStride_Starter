@@ -1,6 +1,6 @@
 # 30-start benchmark: baseline against +0.04 rad
 
-**Status: rules fixed, not run yet.** This file and `combine.py` were committed before any of these walks were run.
+**Status: run on 2027-01-01. See [RESULTS.md](RESULTS.md).** The rules and `combine.py` were committed before any of these walks were run.
 
 This is Step 1 of the plan: an honest pass rate that later changes are compared against. It measures; it does not pick a winner by a new rule.
 
@@ -54,3 +54,5 @@ Running a batch again with the same tag overwrites its tables. Use a new tag for
 **2027-01-01, attempt 1 on the Windows PC: crashed before the first walk.** The PC ran out of memory while loading the robot model ("MemoryError: bad allocation"). No walk ran, no result folder was made, and batches b and c never started.
 
 **Change before any walk:** the three batches run in the cloud instead (Linux, Python 3.11, the same four package versions, the same frozen weights, the same script, seeds and thresholds). That setup passed the 2-second check against the original recordings (`holdout_fixed04/replay_gate.py`). These cloud results are the benchmark. A later run of the commands above on a PC is a repeat: final positions can differ by a few centimetres, because rounding differs between computers.
+
+**Cloud run, 2027-01-01:** all three batches ran once, with no crash or repeat.
