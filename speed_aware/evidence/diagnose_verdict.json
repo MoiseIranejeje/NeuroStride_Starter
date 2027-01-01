@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "gates": {
+    "safe_at_every_speed": true,
+    "some_correction_used": true,
+    "peak_error_cut_by_15pct": true
+  },
+  "peak_error_change_pct": -15.184007647071041,
+  "gain_by_speed": {
+    "0.35": 1.0,
+    "0.55": 2.0
+  },
+  "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+  ],
+  "speeds": [
+    0.35,
+    0.55
+  ],
+  "seconds": 8.0,
+  "frozen_sha256": {
+    "walking_v6": "6469d8960db7aa6a6d6442f6b6ccc19974e466c7ff319edfd22e4b8579c81442",
+    "yaw5": "5c6a97b8d2a15f6cf71ffec612938ba430462b602ae09b5a213fdc9baee51530"
+  }
+}

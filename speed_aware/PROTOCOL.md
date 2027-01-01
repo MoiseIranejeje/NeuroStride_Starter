@@ -22,6 +22,17 @@ The spiking sideways head is trained **only if all three hold**:
 2. The picked strength is above zero for at least one speed.
 3. Averaged over both speeds, the picked strengths cut peak sideways error by at least 15% compared with strength 0.
 
+## Test of the spiking head
+
+Added after the diagnostic passed, and committed before the head was tested on any walk.
+
+The diagnostic picked 1.0 at 0.35 m/s and 2.0 at 0.55 m/s. A spiking network with two inputs, sideways distance and speed, learns to copy that formula. It is then run **once** on ten new starts, 7101 to 7110, which `go2_snn_lateral_tracking.py` had reserved and nothing has used. Baseline and the plain formula run on the same starts.
+
+The spiking head **works** only if both hold:
+
+1. At least 9 of 10 walks are safe at each speed.
+2. Averaged over both speeds, its peak sideways error is at least 15% below baseline.
+
 ## Known limits
 
 - The strengths are picked and judged on the same five starts, so the measured cut is flattering. Passing only earns a fresh test, it does not prove the correction works.
