@@ -166,8 +166,8 @@ function App() {
       <footer>
         <div className="text">
           <h2>Who did what</h2>
-          <p>The <a href="https://github.com/MoiseIranejeje">project author</a> brought the ideas, guided the work, judged the results and ran the original experiments. The code for the original study was written by AI, mainly OpenAI Codex, under the author's direction. The tests and retraining of 1 January 2027, and this page, were coded by Claude, an AI assistant, at the author's direction.</p>
-          <p>The teacher network comes from <a href="https://github.com/Ashfak-Kausik/rl-locomotion-learning">rl-locomotion-learning</a>, based on <a href="https://github.com/Improbable-AI/walk-these-ways">walk-these-ways</a>. We did not train it. The robot model comes from <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>. The starting point for reading was Jiang et al., <a href="https://arxiv.org/html/2310.05022v2">Fully Spiking Neural Network for Legged Robots</a>.</p>
+          <p>I brought the ideas, guided the work, judged the results and ran the original experiments myself. The code for the original study was written by AI, mainly OpenAI Codex, under my direction. The tests and retraining of 1 January 2027 were coded and run by Claude, an AI assistant, at my direction. Claude also built this page with me. You can find me on <a href="https://github.com/MoiseIranejeje">GitHub</a>.</p>
+          <p>I did not build everything from zero. The teacher network comes from <a href="https://github.com/Ashfak-Kausik/rl-locomotion-learning">rl-locomotion-learning</a>, based on <a href="https://github.com/Improbable-AI/walk-these-ways">walk-these-ways</a>. I did not train it. The robot model comes from <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>. My starting point for reading was Jiang et al., <a href="https://arxiv.org/html/2310.05022v2">Fully Spiking Neural Network for Legged Robots</a>.</p>
         </div>
       </footer>
     </>
