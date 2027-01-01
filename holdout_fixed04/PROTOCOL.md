@@ -1,6 +1,6 @@
 # Does the +0.04 rad leg setting hold up on ten new starts?
 
-**Status: rules fixed, test not run yet.** This file was committed before any result on the new seeds existed.
+**Status: rules fixed, new seeds not run yet. First gate attempt failed (see Run log).** This file was committed before any result on the new seeds existed.
 The rules below must not change after results are seen. Any deviation is added at the bottom, with a date, and never by editing the rules.
 
 ## The idea in plain words
@@ -67,3 +67,13 @@ Ten is an initial check. Even 10 passes out of 10 is compatible with a true fail
 ## Deviations
 
 None.
+
+## Run log
+
+**Seed check, 2027-01-01.** No walk on seeds 7701 to 7710 exists in the local `results/` folder (replay names and the seed columns of matching tables were checked), so that set stands.
+
+**Gate attempt 1, 2027-01-01: FAILED, so the new seeds were not run.** Cloud Linux, Python 3.11, with the original package versions: torch 2.15.0, mujoco 4.0.1, mujoco-menagerie 2026.11.3, numpy 2.4.6. Both weight files match the SHA-256 values in the original `manifest.json`. Four of six walks matched; both seed 7601 walks missed a tolerance ([rows](evidence/gate_attempt1_linux_episodes.csv)).
+
+Cause found: the original study ran on Windows. Compared with the saved Windows replays, the Linux walk starts from the identical pose, differs by a tiny rounding amount from the first steps, and stays within a millionth for about 2 s. Each footstep then magnifies the gap to centimetres by 8 s. Repeating the run on Linux, or using one thread, gives exactly the same Linux result. So the weights and versions are right, and the remaining difference is the computer.
+
+Next step: repeat the unchanged gate on Windows with the original environment. The tolerances stay as they are.
