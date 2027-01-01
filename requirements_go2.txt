@@ -1,0 +1,18 @@
+# Unitree Go2 study: every go2_*.py and train_go2_snn_*.py script at the root.
+# Install with Python 3.11. Works in the same .venv as requirements.txt.
+#
+# The versions behind the published results were not recorded at the time.
+# These are the newest releases that existed when the study ran (late November
+# 2026), or the version another manifest in this repository names (torch).
+# They were installed and run on Linux, CPU only, on 2027-01-01.
+torch==2.15.0
+mujoco==4.0.1
+mujoco-menagerie==2026.11.3
+numpy>=1.26,<3
+
+# Plots (go2_heading_plot.py, go2_posture_plot.py, dashboard/plot_iterate_traces.py)
+matplotlib>=3.10,<4
+
+# Video rendering (go2_render_mp4.py, go2_record_front_video.py, go2_publish_*.py)
+imageio>=2.37,<3
+imageio-ffmpeg>=0.6,<1
