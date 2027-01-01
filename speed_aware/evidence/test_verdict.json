@@ -1,0 +1,25 @@
+{
+  "works": false,
+  "rules": {
+    "safe_on_9_of_10_at_each_speed": false,
+    "peak_error_cut_by_15pct": true
+  },
+  "seeds": [
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110
+  ],
+  "speeds": [
+    0.35,
+    0.55
+  ],
+  "neural_peak_change_pct": -25.48320020518833,
+  "formula_peak_change_pct": -21.39500586252381
+}
