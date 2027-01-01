@@ -20,6 +20,8 @@ A third spiking network was added to raise the robot's body. The robot stood tal
 
 Nothing fell: all six walks lasted the full 8 seconds. Each height-network walk failed for one reason, which was ending more than 25 cm off its line.
 
+These numbers come from one set of trained networks. [Retrained networks](#does-it-happen-again-with-retrained-networks) gave very different amounts of drift, and some fell.
+
 ![Path of both controllers from start 7601. The original controller stays within 25 cm of the line. The height network leaves that band after about 1.4 m and ends 66 cm to the side.](dashboard/public/media/go2-seed7601-trajectory.png)
 
 **The lesson:** heading and position are different things. A robot can face almost straight ahead and still slide sideways. Measuring only the turn would have made this failure look like a success.
@@ -42,20 +44,21 @@ Large fixed settings failed in the same way, so the change in posture is enough 
 
 ### Does it happen again with retrained networks?
 
-**Not in the two attempts made so far.** The original networks are not in this repository, so on 1 January 2027 Claude (an AI assistant) trained two sets of replacements with the scripts here. Each set repeated the test on the same three starts.
+**Often, but the size varies a lot.** The original networks are not in this repository. On 1 January 2027 Claude (an AI assistant) trained 12 replacement gait networks with the scripts here, changing only the random seeds and, for half of them, the V2 starting network. Each gait then walked the same three starts with and without the height network. The steering and height networks were the same retrained pair throughout.
 
-| Mean of three starts | Published | Retrained, set 1 | Retrained, set 2 |
-| --- | ---: | ---: | ---: |
-| Original walk: sideways error | 9.42 cm (3/3 passed) | 23.03 cm (2/3) | 17.21 cm (3/3) |
-| Height network: sideways error | **65.33 cm (0/3)** | **23.62 cm (3/3)** | **19.42 cm (3/3)** |
-| Fixed +0.24 rad: sideways error | 91.32 cm (0/3) | 56.93 cm (0/3) | 40.85 cm (0/3) |
-| Original walk: largest turn | 7.58° | 8.13° | 8.15° |
-| Height network: largest turn | 3.19° | 4.60° | 3.57° |
+| What happened when the height network was added | Gaits, out of 12 |
+| --- | ---: |
+| Finished, but drifted too far on all three starts (34 to 170 cm on average) | 6 |
+| Fell on at least one start | 4 |
+| Passed all three starts | 2 |
 
-- **Held up:** the height network made the robot taller, faster and less prone to turning. The largest fixed setting still drifted past the limit every time.
-- **Did not hold up:** the big gap in sideways error between the original walk and the height network. In both retrained sets the height network passed all three walks, though set 1 finished close to the 25 cm limit.
+- **Held up:** the robot always stood taller. In the 8 gaits that never fell, it also always went farther, and in 6 of them it drifted more than the original walk.
+- **Did not hold up:** less turning. Among those 8 gaits, the height network reduced the turn in only 4.
+- **New:** the original walk never fell in these tests, but it was not reliable either. It passed 13 of 36 walks, against 6 of 36 with the height network.
 
-So treat the headline drift as a finding about one particular set of trained networks, not about spiking height control in general. Two retrainings are too few to say how often it happens.
+**Why results differ so much.** Small differences while training the gait network produce robots that lean and slide differently. Swapping in a different gait network changed the height-network drift from 19 cm to 99 cm. Swapping the steering network, the height network or the software versions changed it by less than 3 cm.
+
+So the published 65 cm is one result from a wide range. Raising the body usually makes this controller worse at holding its line, but any single number depends on which gait network was trained. All 108 walks are in [`evidence/gait-retraining-episodes.csv`](evidence/gait-retraining-episodes.csv).
 
 ## How it works
 
@@ -98,7 +101,7 @@ The gait and yaw networks stayed frozen while posture was tested, so posture was
 | Check every published average against the 24 recorded rows | **Yes**, no install needed |
 | Watch a clip of every recorded walk | **Yes**, in [`dashboard/public/media/episodes`](dashboard/public/media/episodes) |
 | Rerun the published walks exactly | **No**, the trained networks are missing |
-| Train replacement networks and repeat the experiment | **Yes**, but the numbers will differ, as shown above |
+| Train replacement networks and repeat the experiment | **Yes**, but expect quite different numbers, as shown above |
 | Run an early gait network (V2) that falls over | **Yes**, it is inside `NeuroStride_Go2_V2_Visual_Lab.zip` |
 | Measure the robot standing still in each posture | **Yes** |
 | Run the earlier Ant experiments | **Yes**, their trained networks are in [`training/`](training) |
@@ -206,10 +209,10 @@ python go2_snn_upright_walk.py test --modes baseline neural --seeds 7601 --tag r
 - **Three starts.** They were also used during development, so they are not an independent test.
 - **One setting.** Flat ground at a requested speed of 0.45 m/s. The project also tried gentle slopes, but those results are not in this repository.
 - **Cause unknown.** The drift follows posture, but why it goes sideways has not been measured. Foot slip and uneven forces are possible causes.
-- **Depends on the trained networks.** Two retrainings gave a much smaller drift, as [described above](#does-it-happen-again-with-retrained-networks).
+- **Depends on the trained gait.** Retrained gaits drifted by very different amounts, and some fell, as [described above](#does-it-happen-again-with-retrained-networks).
 - **No claim** of energy savings, of beating conventional networks, or of working on a real robot.
 
-The next useful tests are several more retrainings, to see how often the drift appears, and the original walk against +0.04 rad on starts that have never been used. The +0.04 setting drifted less than the original walk in the published set and in both retrained sets.
+The next useful step is a gait that walks straight reliably across several trainings. After that, +0.04 rad is worth testing against the original walk on starts that have never been used.
 
 ## Repository map
 
@@ -221,6 +224,7 @@ The next useful tests are several more retrainings, to see how often the drift a
 | `train_go2_snn_v1.py` to `go2_train_and_test_v6.py` | Gait network versions |
 | `go2_collect_*.py` | Training data from the teacher and from corrected walks |
 | [`dashboard/`](dashboard) | Results website, recorded data and clips ([guide](dashboard/README.md)) |
+| `evidence/` | Every walk from the 12 retrained gaits |
 | `go2_cpu_reference/` | Third-party project that supplies the teacher |
 | [`README_M1.md`](README_M1.md), [`README_M2.md`](README_M2.md), `training/` | Earlier work: a simpler four-legged "Ant" robot and a conventional network |
 | [V2 notes](README_NeuroStride_Go2_V2_Visual_Lab.md), [V3 notes](README_NeuroStride_Go2_V3.md) | Notes from earlier gait versions, when walking was not yet working |
