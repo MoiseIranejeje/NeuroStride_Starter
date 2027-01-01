@@ -41,4 +41,4 @@ The spiking head **works** only if both hold:
 
 ## Deviations
 
-None.
+None to the rules or the runs. The taller-leg walks in RESULTS.md were added after the test, as exploration, and are not judged.
