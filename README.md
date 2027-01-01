@@ -42,9 +42,18 @@ To find out whether the height *network* was to blame, the same robot also walke
 
 Large fixed settings failed in the same way, so the change in posture is enough to cause the drift. The height network's command averaged 0.2007 rad on all three starts, and its drift falls between the fixed +0.16 and +0.24 results. It may be behaving much like a fixed setting. That is an inference, not something that has been tested.
 
+### The small +0.04 setting, tested on new starts
+
+On the first three starts, +0.04 rad looked straighter than the original walk. That could have been luck, so the pass rules were fixed in advance and both were tested on ten new starts, using the original networks.
+
+- **Held up:** both passed 10 of 10, and +0.04 stood 0.76 cm taller, on every start.
+- **Did not hold up:** walking straighter. It finished closer to the line on only 6 of 10 starts.
+
+The method and all 20 walks are in [pull request 4](https://github.com/MoiseIranejeje/NeuroStride_Starter/pull/4).
+
 ### Does it happen again with retrained networks?
 
-**Often, but the size varies a lot.** The original networks are not in this repository. On 1 January 2027 Claude (an AI assistant) trained 12 replacement gait networks with the scripts here, changing only the random seeds and, for half of them, the V2 starting network. Each gait then walked the same three starts with and without the height network. The steering and height networks were the same retrained pair throughout.
+**Often, but the size varies a lot.** To see how much the result depends on training, on 1 January 2027 Claude (an AI assistant) trained 12 replacement gait networks with the scripts here, changing only the random seeds and, for half of them, the V2 starting network. Each gait then walked the same three starts with and without the height network. The steering and height networks were the same retrained pair throughout.
 
 | What happened when the height network was added | Gaits, out of 12 |
 | --- | ---: |
@@ -94,7 +103,7 @@ The gait and yaw networks stayed frozen while posture was tested, so posture was
 
 ## What you can reproduce
 
-> **The trained networks behind the published results are not in this repository.** The final gait network (V6), the yaw network (yaw5), the height network, the training data and the raw replays were saved under `results/`, which Git is set to ignore. You cannot rerun the published walks from a clone. You can check the recorded numbers, or train replacements.
+> **The trained networks behind the published results are not in this repository.** The final gait network (V6), the yaw network (yaw5), the height network, the training data and the raw replays were saved under `results/`, which Git is set to ignore. The originals still exist in a private backup, and their fingerprints match the ones saved with the experiment. You cannot rerun the published walks from a clone. You can check the recorded numbers, or train replacements.
 
 | What | From a fresh clone? |
 | --- | --- |
@@ -140,7 +149,7 @@ python go2_standing_height_calibration.py
 
 The last line of measurements, for 0.24 rad, should show a top height of `0.4038` and a base height of `0.3158`. These are the reference heights used in the study.
 
-`requirements_go2.txt` covers the robot dog scripts. The study's own package versions were never recorded, so the file explains how its versions were chosen. The earlier Ant experiments use [`requirements.txt`](requirements.txt) and [`requirements_m2.txt`](requirements_m2.txt), and all three files can be installed together.
+`requirements_go2.txt` covers the robot dog scripts. Its main versions match a Python environment kept with the original networks. The earlier Ant experiments use [`requirements.txt`](requirements.txt) and [`requirements_m2.txt`](requirements_m2.txt), and all three files can be installed together.
 
 ## Check the numbers
 
@@ -198,21 +207,31 @@ The whole sequence took between 3 and 10 minutes on a 4-core Linux computer. Res
 
 **Why the numbers differ.** Training involves many tiny calculations, and their rounding can change with the computer or even the number of processor threads used. Each network also learns from data produced by the one before, so small differences grow.
 
-**If you have the original `results/` folder,** you can test the published result directly. Start 7601 should end 9.520 cm sideways for `baseline` and 65.973 cm for `neural`:
+**If you have the original `results/` folder,** you can rerun the published walks. Always give a new `--tag`, because the default one overwrites the original results:
 
 ```bash
 python go2_snn_upright_walk.py test --modes baseline neural --seeds 7601 --tag review_7601_a
 ```
 
+**Do not expect an exact match.** With the original networks and the same package versions, a Linux computer gave:
+
+| Start 7601, final sideways error | Published | Rerun on Linux |
+| --- | ---: | ---: |
+| Original walk | 9.52 cm | 13.80 cm |
+| Height network | 65.97 cm | 66.24 cm |
+
+A Windows computer gave 13.16 cm for the original walk. Computers round numbers very slightly differently, and each footstep magnifies the gap. So a few centimetres on one start means little, while the gap of about 50 cm between the two controllers is real for these networks.
+
 ## Limits
 
-- **Three starts.** They were also used during development, so they are not an independent test.
+- **Three starts for the main result.** They were also used during development, so they are not an independent test. Only the +0.04 setting has been tested on new starts.
+- **Not exact across computers.** The same walk can end a few centimetres away on another computer.
 - **One setting.** Flat ground at a requested speed of 0.45 m/s. The project also tried gentle slopes, but those results are not in this repository.
 - **Cause unknown.** The drift follows posture, but why it goes sideways has not been measured. Foot slip and uneven forces are possible causes.
 - **Depends on the trained gait.** Retrained gaits drifted by very different amounts, and some fell, as [described above](#does-it-happen-again-with-retrained-networks).
 - **No claim** of energy savings, of beating conventional networks, or of working on a real robot.
 
-The next useful step is a gait that walks straight reliably across several trainings. After that, +0.04 rad is worth testing against the original walk on starts that have never been used.
+The next useful step is steering that also corrects sideways position, not just heading, tested on several trained gaits and on new starts.
 
 ## Repository map
 
