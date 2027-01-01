@@ -1,6 +1,6 @@
 # Does the +0.04 rad leg setting hold up on ten new starts?
 
-**Status: rules fixed, new seeds not run yet. The setup check was replaced before running them (see Deviations).** This file was committed before any result on the new seeds existed.
+**Status: run on 2027-01-01. See [RESULTS.md](RESULTS.md).** The setup check was replaced before the run (see Deviations). This file was committed before any result on the new seeds existed.
 The rules below must not change after results are seen. Any deviation is added at the bottom, with a date, and never by editing the rules.
 
 ## The idea in plain words
@@ -83,3 +83,7 @@ Next step: repeat the unchanged gate on Windows with the original environment. T
 **Gate attempt 2, 2027-01-01: FAILED, so the new seeds were not run.** Windows 10 PC (Intel Core i3-1115G4), Python 3.11.9, same four package versions, same two weight files. Four of six walks matched, and the same two seed 7601 walks missed ([rows](evidence/gate_attempt2_windows_episodes.csv)). This PC is probably not the one that made the original results: the original manifest shows a different Windows account.
 
 So matching Windows was not enough, and "the operating system" in attempt 1 was too narrow a cause. Two different computers with the right weights, code and versions both pass all six walks but miss the 2 cm limit on seed 7601. Checked on Linux for all six walks, the robot stays within 0.000001 (metres or radians) of the saved original for the first 2 s and only later drifts away.
+
+**Replacement setup check, 2027-01-01: PASSED** on the Windows PC. The largest gap from the original recordings in the first 2 s was 0.0000006, and all six pass results matched.
+
+**Ten new seeds, 2027-01-01:** all 20 walks were run once on the Windows PC, straight after that check. Nothing was rerun or left out.
