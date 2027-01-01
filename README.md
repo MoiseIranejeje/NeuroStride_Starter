@@ -85,9 +85,9 @@ Steering only sees which way the robot faces, so it never reacts to a sideways s
 | Passes, turning up to 15° allowed | 10/10 | 0/10 | **10/10** |
 | Passes, turning up to 10° allowed | 10/10 | 0/10 | **0/10** |
 
-The rest of this page uses the 10° limit, and path aiming fails it every time. It holds the line by facing a little to one side, so it turns more.
+The rest of this page uses the 10° limit, and on this robot path aiming missed it every time. It holds the line by facing a little to one side, so it turns more.
 
-**Eight newly trained gaits, three starts each:** path aiming passed 19 of 24 walks at the 15° limit. The target set in advance was 20, so this **narrowly failed** the test. All five failures were falls, on two of the gaits. With the same legs and no aiming, the robot fell once, so aiming can tip over a shaky gait.
+**Eight newly trained gaits, three starts each:** path aiming passed 19 of 24 walks at the 15° limit, against 11 of 24 for both the original walk and the height network. The target set in advance was 20, so this **narrowly failed** the test. All five failures were falls, on two of the gaits. With the same legs and no aiming, the robot fell once, so aiming can tip over a shaky gait.
 
 The distance from the line comes from the simulator. A real robot would have to estimate it. The method and all 170 walks are in [pull request 6](https://github.com/MoiseIranejeje/NeuroStride_Starter/pull/6).
 
