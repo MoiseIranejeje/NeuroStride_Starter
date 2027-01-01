@@ -1,0 +1,7 @@
+mode,seed,command_mps,duration_s,forward_m,sideways_m,peak_cross_track_m,abs_final_lateral_per_forward,max_abs_yaw_deg,pitch_rms_deg,roll_rms_deg,minimum_root_height_m,mean_root_height_after_075s_m,mean_visual_top_height_after_075s_m,visual_top_height_std_m,mean_abs_top_height_error_from_40cm_m,mean_extension_after_075s_rad,height_neural_spike_rate_last,torque_clip_fraction,pass_15deg,pass_10deg,pass_5deg,stop,replay
+baseline,7601,0.45,8.0,2.30611,0.13163,0.13465,0.057077,6.2735,6.8399,1.7163,0.24054,0.27899,0.35807,0.00752,0.04193,0.0,0.0,0.0,True,True,False,completed,replays/baseline_v0.45_seed7601.npz
+fixed04,7601,0.45,8.0,2.51645,0.09187,0.09928,0.036509,8.2588,6.875,1.8177,0.24517,0.28689,0.36601,0.0072,0.03399,0.04,0.0,0.0,True,True,False,completed,replays/fixed04_v0.45_seed7601.npz
+baseline,7602,0.45,8.0,2.32028,0.11057,0.1119,0.047652,7.2717,6.8603,1.6151,0.23866,0.27918,0.35838,0.0078,0.04162,0.0,0.0,0.0,True,True,False,completed,replays/baseline_v0.45_seed7602.npz
+fixed04,7602,0.45,8.0,2.49705,0.09479,0.1153,0.037961,7.3511,6.8148,1.4692,0.24583,0.28703,0.36601,0.00704,0.03399,0.04,0.0,0.0,True,True,False,completed,replays/fixed04_v0.45_seed7602.npz
+baseline,7603,0.45,8.0,2.34283,0.07552,0.09683,0.032234,8.2737,6.8968,1.5875,0.24175,0.27957,0.35871,0.00792,0.04129,0.0,0.0,0.0,True,True,False,completed,replays/baseline_v0.45_seed7603.npz
+fixed04,7603,0.45,8.0,2.51244,0.08463,0.09493,0.033684,7.6945,6.855,1.7305,0.2461,0.28684,0.36601,0.00711,0.03399,0.04,0.0,0.0,True,True,False,completed,replays/fixed04_v0.45_seed7603.npz
