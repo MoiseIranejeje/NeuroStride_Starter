@@ -59,6 +59,14 @@ for _name, _change in _ORDER:
 # small steps, with inputs scaled from teacher walks at every height, not only the lowest.
 SETUPS['G_curriculum2'] = {**SETUPS['C_gentle'], 'curriculum': True, 'scale_all_heights': True}
 
+# Energy comparison (energy/PROTOCOL.md): everything else as in C_gentle.
+SETUPS['N_standard'] = {**SETUPS['C_gentle'], 'standard': True}
+SETUPS['N_h64'] = {**SETUPS['N_standard'], 'hidden': 64}
+SETUPS['N_h32'] = {**SETUPS['N_standard'], 'hidden': 32}
+# Lean spiking: 4 time steps, each input neuron answers a narrower range, and hidden spikes cost a little
+SETUPS['L_lean'] = {**SETUPS['C_gentle'], 'steps': 4, 'width': .4, 'quiet': .01}
+SETUPS['L_lean_h64'] = {**SETUPS['L_lean'], 'width': .7, 'hidden': 64}
+
 
 class Spike(torch.autograd.Function):
     @staticmethod
@@ -75,9 +83,9 @@ class Spike(torch.autograd.Function):
 
 class WalkingSNN(nn.Module):
     """Same layout as the V6 walking network: population coding, two LIF layers, 12 joints."""
-    def __init__(self, steps=8, slope=4.0, tunable=False, features=350, hidden=HIDDEN):
+    def __init__(self, steps=8, slope=4.0, tunable=False, features=350, hidden=HIDDEN, width=1.6):
         super().__init__()
-        self.steps, self.slope = steps, slope
+        self.steps, self.slope, self.width = steps, slope, width
         self.encoder = nn.Linear(features * 3, hidden)
         self.recurrent = nn.Linear(hidden, hidden)
         self.readout = nn.Linear(hidden, 12)
@@ -91,7 +99,7 @@ class WalkingSNN(nn.Module):
         self.activity = None
 
     def forward(self, x):
-        rates = torch.exp(-.5 * ((x.clamp(-4, 4).unsqueeze(-1) - self.centers) / 1.6).square()).flatten(1)
+        rates = torch.exp(-.5 * ((x.clamp(-4, 4).unsqueeze(-1) - self.centers) / self.width).square()).flatten(1)
         v1 = v2 = x.new_zeros((len(x), self.encoder.out_features))
         c1 = c2 = 0
         threshold, leak = self.threshold.clamp(.2, 2.), torch.sigmoid(self.leak)
@@ -107,7 +115,34 @@ class WalkingSNN(nn.Module):
             v2 = m2 - threshold[1] * s2.detach()
             c1, c2 = c1 + s1, c2 + s2
         self.activity = torch.cat((c1, c2), 1) / self.steps
+        # spikes sent per decision: by the inputs, by layer 1, by layer 2
+        self.events = (previous - torch.floor(self.phases)).sum(1), c1.sum(1), c2.sum(1)
         return self.readout(c2 / self.steps)
+
+
+class StandardNet(nn.Module):
+    """Ordinary network with the same inputs, layer sizes and outputs, for the energy comparison."""
+    def __init__(self, features=350, hidden=HIDDEN):
+        super().__init__()
+        self.encoder = nn.Linear(features, hidden)
+        self.recurrent = nn.Linear(hidden, hidden)
+        self.readout = nn.Linear(hidden, 12)
+        self.activity = None
+
+    def forward(self, x):
+        x = x.clamp(-4, 4)
+        a = torch.relu(self.encoder(x))
+        b = torch.relu(self.recurrent(a))
+        self.activity = (torch.cat((a, b), 1) > 0).float()
+        # values that are not zero, per decision: inputs, layer 1, layer 2
+        self.events = (x != 0).sum(1), (a > 0).sum(1), (b > 0).sum(1)
+        return self.readout(b)
+
+
+def make_net(cfg):
+    if cfg.get('standard'):
+        return StandardNet(hidden=cfg.get('hidden', HIDDEN))
+    return WalkingSNN(cfg['steps'], cfg['slope'], cfg['tunable'], width=cfg.get('width', 1.6), hidden=cfg.get('hidden', HIDDEN))
 
 
 def input_scaling(x, scaled):
@@ -167,7 +202,7 @@ def walk(model, steering, start, height, speed=.45, seconds=SECONDS, student=Non
     low, high = model.actuator_ctrlrange.T
     phase = peak_yaw = peak_side = 0.0
     lowest, stop = float(data.qpos[2]), 'completed'
-    xs, ys, tops, tilt, jumps, spikes = [], [], [], [], [], []
+    xs, ys, tops, tilt, jumps, spikes, events = [], [], [], [], [], [], []
     for step in range(int(round(seconds / model.opt.timestep))):
         if step % T.DECIMATION == 0:
             side = float(data.qpos[1] - origin[1])
@@ -196,6 +231,7 @@ def walk(model, steering, start, height, speed=.45, seconds=SECONDS, student=Non
                 with torch.inference_mode():
                     action = net(torch.from_numpy(((features - mx) / sx).astype(np.float32)[None]))[0].numpy() * sy + my
                 spikes.append(float(net.activity.mean()))
+                events.append([float(e) for e in net.events])
             if not np.isfinite(action).all():
                 stop = 'invalid motor output'
                 break
@@ -230,6 +266,7 @@ def walk(model, steering, start, height, speed=.45, seconds=SECONDS, student=Non
                roll_rms_deg=round(float(roll), 2), pitch_rms_deg=round(float(pitch), 2),
                joint_jump_rad=round(float(np.mean(jumps)), 4),
                spike_rate=round(float(np.mean(spikes)), 4) if spikes else '',
+               **({k: round(float(v), 2) for k, v in zip(('input_events', 'layer1_events', 'layer2_events'), np.mean(events, 0))} if events else {}),
                passed=bool(stop == 'completed' and dx >= 1.5 and abs(dy) <= .25 and peak_yaw <= 10), stop=stop)
     return row, (np.array(xs, np.float32), np.array(ys, np.float32))
 
@@ -258,7 +295,7 @@ def train(setup, seed):
     torch.manual_seed(1000 + seed)
     rng = np.random.default_rng(1000 + seed)
     model, teacher, steering = build_terrain(0.0), load_teacher(), Steering()
-    net = WalkingSNN(cfg['steps'], cfg['slope'], cfg['tunable'])
+    net = make_net(cfg)
     opt = torch.optim.AdamW([p for p in net.parameters() if p.requires_grad], lr=cfg['lr'], weight_decay=1e-5)
     X, Y, stats, log = [], [], None, []
     for r in range(ROUNDS):
@@ -291,6 +328,8 @@ def train(setup, seed):
                     g['lr'] = cfg['lr'] * (.1 + .9 * (1 - k / total))
                 k += 1
                 loss = nn.functional.smooth_l1_loss(net(xt[ids]), yt[ids], beta=.5)
+                if cfg.get('quiet'):  # small price per hidden spike
+                    loss = loss + cfg['quiet'] * net.activity.mean()
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
                 nn.utils.clip_grad_norm_(net.parameters(), 2.)
@@ -315,7 +354,7 @@ def train(setup, seed):
 def load(path):
     cp = torch.load(path, map_location='cpu', weights_only=True)
     c = cp['config']
-    net = WalkingSNN(c['steps'], c['slope'], c['tunable'])
+    net = make_net(c)
     net.load_state_dict(cp['model_state'])
     net.eval()
     return net, tuple(s.numpy() for s in cp['stats'])
