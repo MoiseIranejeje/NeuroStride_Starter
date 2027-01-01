@@ -1,0 +1,17 @@
+# Unitree Go2 study: every go2_*.py and train_go2_snn_*.py script at the root.
+# Install with Python 3.11. Works in the same .venv as requirements.txt.
+#
+# torch, mujoco, mujoco-menagerie and numpy match the Python environment kept
+# with the original trained networks (checked 2027-01-01). Installed and run on
+# Linux, CPU only, on the same day.
+torch==2.15.0
+mujoco==4.0.1
+mujoco-menagerie==2026.11.3
+numpy==2.4.6
+
+# Plots (go2_heading_plot.py, go2_posture_plot.py, dashboard/plot_iterate_traces.py)
+matplotlib>=3.10,<4
+
+# Video rendering (go2_render_mp4.py, go2_record_front_video.py, go2_publish_*.py)
+imageio>=2.37,<3
+imageio-ffmpeg>=0.6,<1
