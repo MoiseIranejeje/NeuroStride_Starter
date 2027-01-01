@@ -273,7 +273,15 @@ The next useful step is to train a gait with straighter legs from the beginning,
 
 ## Credits
 
-- **Teacher network and reference code:** [Ashfak-Kausik/rl-locomotion-learning](https://github.com/Ashfak-Kausik/rl-locomotion-learning), based on [walk-these-ways](https://github.com/Improbable-AI/walk-these-ways). The teacher was not trained in this project.
+**Who did what**
+
+- **Project author ([MoiseIranejeje](https://github.com/MoiseIranejeje)):** brought the ideas, guided the work, and judged the results. In the original study, the author personally ran the code and tests in PowerShell, rather than leaving that to an AI agent.
+- **Code for the original study:** written by AI, mainly OpenAI Codex, under the author's direction.
+- **Follow-up work on 1 January 2027:** the tests on new starts, the retraining, the path aiming network and this README were coded, run and written by Claude, an AI assistant, at the author's direction.
+
+**What it builds on**
+
+- **Teacher network and reference code:** [Ashfak-Kausik/rl-locomotion-learning](https://github.com/Ashfak-Kausik/rl-locomotion-learning), based on [walk-these-ways](https://github.com/Improbable-AI/walk-these-ways). The teacher was not trained in this project. The Go2 scripts also follow its sensor layout and starting joint pose.
 - **Robot model:** Unitree Go2 from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie).
 - **Background reading:** Jiang et al., [*Fully Spiking Neural Network for Legged Robots*](https://arxiv.org/html/2310.05022v2). This project does not reproduce that paper.
 
