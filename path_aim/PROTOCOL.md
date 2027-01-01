@@ -1,6 +1,6 @@
 # Can the robot stand taller and still hold its line?
 
-**Status: rules written before the test was run.** They must not change after results are seen. Any deviation is added at the bottom.
+**Status: run on 2027-01-01. See [RESULTS.md](RESULTS.md).** These rules were committed before the test was run and must not change after results are seen. Any deviation is added at the bottom.
 
 ## The idea in plain words
 
@@ -44,4 +44,4 @@ Simulation only, flat ground, one speed. The distance from the line comes from t
 
 ## Deviations
 
-None so far.
+None. To save time, Test A was run as two halves of five starts and the tables joined.
