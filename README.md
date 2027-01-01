@@ -69,6 +69,28 @@ The method and all 20 walks are in [pull request 4](https://github.com/MoiseIran
 
 So the published 65 cm is one result from a wide range. Raising the body usually makes this controller worse at holding its line, but any single number depends on which gait network was trained. All 108 walks are in [`evidence/gait-retraining-episodes.csv`](evidence/gait-retraining-episodes.csv).
 
+### Can the robot stand taller and still hold its line?
+
+**On the original robot, yes, with a looser limit on turning. On other trained gaits, not reliably.**
+
+Steering only sees which way the robot faces, so it never reacts to a sideways slide. A small extra spiking network, called path aiming, fixes that blind spot. It reads the distance from the line and tells the steering network to face slightly back towards it. The legs are straightened by a fixed +0.12 rad. The pass rules were set before the test.
+
+**Original networks, ten new starts:**
+
+| | Original walk | Height network | Path aiming, +0.12 rad |
+| --- | ---: | ---: | ---: |
+| Final sideways error | 11.2 cm | 65.5 cm | **12.5 cm** |
+| Height of the top of the robot | 35.9 cm | 39.5 cm | 38.0 cm |
+| Largest turn | 7.0° | 3.3° | 10.9° |
+| Passes, turning up to 15° allowed | 10/10 | 0/10 | **10/10** |
+| Passes, turning up to 10° allowed | 10/10 | 0/10 | **0/10** |
+
+The rest of this page uses the 10° limit, and path aiming fails it every time. It holds the line by facing a little to one side, so it turns more.
+
+**Eight newly trained gaits, three starts each:** path aiming passed 19 of 24 walks at the 15° limit. The target set in advance was 20, so this **narrowly failed** the test. All five failures were falls, on two of the gaits. With the same legs and no aiming, the robot fell once, so aiming can tip over a shaky gait.
+
+The distance from the line comes from the simulator. A real robot would have to estimate it. The method and all 170 walks are in [pull request 6](https://github.com/MoiseIranejeje/NeuroStride_Starter/pull/6).
+
 ## How it works
 
 The simulator updates the physics 500 times a second. The controller makes 50 decisions a second. Each decision goes through these steps:
@@ -87,6 +109,7 @@ The simulator updates the physics 500 times a second. The controller makes 50 de
 
 - The **gait network** copied a pretrained conventional network, the "teacher". It was then corrected on situations it got itself into, a method called DAgger. That matters because a small copying error moves the robot into positions the teacher never showed it. Versions V1 to V6 are successive rounds of this.
 - The **yaw network** copied a tuned steering formula.
+- The **path aiming network**, used only in the last experiment above, copied a simple formula: the farther off the line, the more to face back towards it.
 - The **height network** copied this rule: if the body is low, straighten the legs more; if it is already rising, ease off.
 
 The gait and yaw networks stayed frozen while posture was tested, so posture was the only thing changed on purpose.
@@ -97,7 +120,7 @@ The gait and yaw networks stayed frozen while posture was tested, so posture was
 2. go at least 1.5 m forward
 3. finish within 25 cm of the line sideways
 4. keep the body reference point at least 18 cm high
-5. never turn more than 10° from the starting heading
+5. never turn more than 10° from the starting heading (the path aiming test also reports a looser 15° limit)
 
 **A note on words.** This is a *hybrid* controller. The spiking networks run as ordinary software, and conventional control drives the motors. No living neurons or special chips are involved, and energy use was not measured.
 
@@ -224,14 +247,14 @@ A Windows computer gave 13.16 cm for the original walk. Computers round numbers 
 
 ## Limits
 
-- **Three starts for the main result.** They were also used during development, so they are not an independent test. Only the +0.04 setting has been tested on new starts.
+- **Three starts for the main result.** They were also used during development, so they are not an independent test. The +0.04 setting and path aiming were each tested on ten new starts.
 - **Not exact across computers.** The same walk can end a few centimetres away on another computer.
 - **One setting.** Flat ground at a requested speed of 0.45 m/s. The project also tried gentle slopes, but those results are not in this repository.
 - **Cause unknown.** The drift follows posture, but why it goes sideways has not been measured. Foot slip and uneven forces are possible causes.
 - **Depends on the trained gait.** Retrained gaits drifted by very different amounts, and some fell, as [described above](#does-it-happen-again-with-retrained-networks).
 - **No claim** of energy savings, of beating conventional networks, or of working on a real robot.
 
-The next useful step is steering that also corrects sideways position, not just heading, tested on several trained gaits and on new starts.
+The next useful step is to train a gait with straighter legs from the beginning, since none of these gaits practised that way. It may reduce the falls, but that has not been tested.
 
 ## Repository map
 
