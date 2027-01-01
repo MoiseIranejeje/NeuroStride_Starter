@@ -1,6 +1,6 @@
 # Can a retrained walking network stand tall without sliding?
 
-**Rules written before the runs they judge.** Any deviation is added at the bottom.
+**Status: run on 2027-01-01. See [RESULTS.md](RESULTS.md).** These rules were written before the runs they judge. Any deviation is added at the bottom.
 
 ## The idea in plain words
 
@@ -47,4 +47,4 @@ Simulation, flat ground, one speed in the test. The setups are added in order, s
 
 ## Deviations
 
-None so far.
+None to the rules. Added after Round 1, and not judged: setup `G_curriculum2`, two other speeds, and the original networks on the Round 2 starts.

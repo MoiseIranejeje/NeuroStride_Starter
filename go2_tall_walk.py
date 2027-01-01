@@ -55,6 +55,9 @@ SETUPS = {}
 for _name, _change in _ORDER:
     _BASE = {**_BASE, **_change}
     SETUPS[_name] = _BASE
+# Added after Round 1, to check why F_curriculum failed: C_gentle plus the same
+# small steps, with inputs scaled from teacher walks at every height, not only the lowest.
+SETUPS['G_curriculum2'] = {**SETUPS['C_gentle'], 'curriculum': True, 'scale_all_heights': True}
 
 
 class Spike(torch.autograd.Function):
@@ -270,8 +273,13 @@ def train(setup, seed):
             Y.append(y)
         x, y = np.concatenate(X), np.concatenate(Y)
         if r == 0:
+            if cfg.get('scale_all_heights'):  # extra teacher walks, used for scaling only
+                more = [walk(model, steering, int(rng.integers(100_000, 999_999)), h, teacher=teacher,
+                             straight=cfg['straight'], drive='teacher')[1] for h in (TALL / 3, TALL * 2 / 3, TALL)]
+                x, y = (np.concatenate([a, *b]) for a, b in zip((x, y), zip(*more)))
             stats = (*input_scaling(x, cfg['scaled']), y.mean(0), np.maximum(y.std(0), .05))
             stats = tuple(s.astype(np.float32) for s in stats)
+            x, y = np.concatenate(X), np.concatenate(Y)
         mx, sx, my, sy = stats
         xt, yt = torch.from_numpy((x - mx) / sx), torch.from_numpy((y - my) / sy)
         epochs = EPOCHS * (3 if r == 0 else 1)
