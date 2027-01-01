@@ -94,12 +94,12 @@ export const kneeCurve = [...fixed].sort((a, b) => a[0] - b[0]).map(([rad, side]
 
 // ---- Energy estimate, the same sums as energy/estimate.py ----
 const sizes: Record<string, [hidden: number, steps: number, label: string]> = {
-  N_h32: [32, 0, 'Standard, 32 neurons'],
-  N_h64: [64, 0, 'Standard, 64 neurons'],
-  N_standard: [128, 0, 'Standard, 128 neurons'],
-  C_gentle: [128, 16, 'Spiking, 128 neurons'],
-  L_lean: [128, 4, 'Lean spiking, 128 neurons'],
-  L_lean_h64: [64, 4, 'Lean spiking, 64 neurons'],
+  N_h32: [32, 0, 'Standard, 2 × 32 neurons'],
+  N_h64: [64, 0, 'Standard, 2 × 64 neurons'],
+  N_standard: [128, 0, 'Standard, 2 × 128 neurons'],
+  C_gentle: [128, 16, 'Spiking, 2 × 128 neurons'],
+  L_lean: [128, 4, 'Lean spiking, 2 × 128 neurons'],
+  L_lean_h64: [64, 4, 'Lean spiking, 2 × 64 neurons'],
 }
 const energyRows = readCsv(energyCsv)
 
