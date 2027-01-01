@@ -1,6 +1,6 @@
 # Does the +0.04 rad leg setting hold up on ten new starts?
 
-**Status: rules fixed, new seeds not run yet. First gate attempt failed (see Run log).** This file was committed before any result on the new seeds existed.
+**Status: rules fixed, new seeds not run yet. The setup check was replaced before running them (see Deviations).** This file was committed before any result on the new seeds existed.
 The rules below must not change after results are seen. Any deviation is added at the bottom, with a date, and never by editing the rules.
 
 ## The idea in plain words
@@ -66,7 +66,9 @@ Ten is an initial check. Even 10 passes out of 10 is compatible with a true fail
 
 ## Deviations
 
-None.
+**2027-01-01, setup check replaced, approved by Grace before any new seed was run.** Step 1 above failed on two computers (see Run log), because its 2 cm limit is tighter than different computers can achieve after 8 s. It is replaced by [`replay_gate.py`](replay_gate.py): on all six old walks, every recorded position and joint angle must stay within 0.001 (metres or radians) of the original recording for the first 2 s, the walk must finish, and its 10° pass result must be the same. The weights must still match the original SHA-256 values, and the four package versions must be the same.
+
+This was chosen after seeing that Linux meets it, but before testing the Windows PC on it. The ten new seeds, and the three rules that decide the verdict, are unchanged. The 20 walks run once, on the Windows PC, if it passes, and those results alone decide the verdict.
 
 ## Run log
 
